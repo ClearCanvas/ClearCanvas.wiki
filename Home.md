@@ -4,7 +4,7 @@ We hope you enjoy the ClearCanvas project, and will consider contributing back t
 
 Coding Conventions
 ==================
- * Naming Conventions
+ * [[Naming Conventions]]
  * Code Formatting Conventions
  * Other Conventions
  * Documentation Conventions
