@@ -8,3 +8,8 @@ Coding Conventions
  * [[Code Formatting Conventions]]
  * Other Conventions
  * Documentation Conventions
+
+Contributors Hall of Fame
+=========================
+Dan Blanchard
+Wes Hodges
