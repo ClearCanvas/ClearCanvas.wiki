@@ -9,24 +9,33 @@ The legitimate use of underscores, is to prefix class fields. For example, *_isS
 
 This table adapted from Lance Hunt's *C# Coding Standards for .NET*.
 
-|| '''Identifier''' || '''Public''' || '''Protected''' || '''Internal''' || '''Private''' || '''Notes''' ||
-|| Project File || '''P''' || x || x || x || Match Assembly and Namespace ||
-|| Source File || '''P''' || x || x || x || Match contained class ||
-|| Other Files || '''P''' || x || x || x || Apply where possible ||
-|| Namespace || '''P''' || x || x || x || ||
-|| Class or Struct || '''P''' || '''P''' || '''P''' || '''P''' || ||
-|| Interface || '''P''' || '''P''' || '''P''' || '''P''' || Prefix with a capital '''I''' ||
-|| Generic Class || '''P''' || '''P''' || '''P''' || '''P''' || Use '''T''' prefix for type identifier ||
-|| Method || '''P''' || '''P''' || '''P''' || '''P''' || Use Verb or Verb-Object pair ||
-|| Property || '''P''' || '''P''' || '''P''' || '''P''' || Do not use '''Get''' or '''Set''' prefix ||
-|| Field || x || x || x || '''_c''' || Only use private fields ||
-|| Constant || '''P''' || '''P''' || '''P''' || '''_c''' || ||
-|| Static Field || x || x || x || '''_c''' || Only use private fields ||
-|| Enum || '''P''' || '''P''' || '''P''' || '''P''' || Options are also Pascal Case ||
-|| Delegate || '''P''' || '''P''' || '''P''' || '''P''' || ||
-|| Event || '''P''' || '''P''' || '''P''' || '''P''' || ||
-|| Inline Variable || x || x || x || '''c''' || ||
-|| Parameter || x || x || x || '''c''' || ||
+<table>
+<tr>
+<th>Identifier</th><th>Public</th><th>Protected</th><th>Internal</th><th>Private</th><th>Notes</th>
+</tr>
+<tr>
+<td>Project File</td><td>P</td><td>x</td><td>x</td><td>x</td><td>Match Assembly and Namespace</td>
+</tr>
+<tr>
+<td> Source File </td> <td>P</td><td> x </td><td>x </td><td>x </td><td> Match contained class </td>
+</tr>
+<tr><td> Other Files </td><td> P </td><td> x </td><td> x </td><td> x </td><td> Apply where possible </td></tr>
+
+<tr><td> Namespace                       </td><td> P  </td><td> x  </td><td> x </td><td x  </td><td>                                 </td>
+<tr><td> Class or Struct                 </td><td> P  </td><td> P  </td><td> P </td><td P  </td><td>                                 </td>
+<tr><td> Interface                       </td><td> P  </td><td> P  </td><td> P </td><td P  </td><td>  Prefix with a capital '''I'''  </td>
+<tr><td> Generic Class                   </td><td> P  </td><td> P  </td><td> P </td><td P  </td><td>  Use '''T''' prefix for type ide</td>
+<tr><td> Method                          </td><td> P  </td><td> P  </td><td> P </td><td P  </td><td>  Use Verb or Verb-Object pair   </td>
+<tr><td> Property                        </td><td> P  </td><td> P  </td><td> P </td><td P  </td><td>  Do not use '''Get''' or '''Set'</td>
+<tr><td> Field                           </td><td> x  </td><td> x  </td><td> x </td><td _c </td><td>  Only use private fields        </td>
+<tr><td> Constant                        </td><td> P  </td><td> P  </td><td> P </td><td _c </td><td>                                 </td>
+<tr><td> Static Field                    </td><td> x  </td><td> x  </td><td> x </td><td _c </td><td>  Only use private fields        </td>
+<tr><td> Enum                            </td><td> P  </td><td> P  </td><td> P </td><td P  </td><td>  Options are also Pascal Case   </td>
+<tr><td> Delegate                        </td><td> P  </td><td> P  </td><td> P </td><td P  </td><td>                                 </td>
+<tr><td> Event                           </td><td> P  </td><td> P  </td><td> P </td><td P  </td><td>                                 </td>
+<tr><td> Inline Variable                 </td><td> x  </td><td> x  </td><td> x </td><td c  </td><td>                                 </td>
+<tr><td> Parameter                       </td><td> x  </td><td> x  </td><td> x </td><td c  </td><td>                                 </td>
+</table>
 
  1. Abbreviations should not be used.
    i. Examples of abbreviations: "comp" for "compute" or "computer", "num" for "number" or "win" for "window".
