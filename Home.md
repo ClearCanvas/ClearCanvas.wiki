@@ -8,5 +8,5 @@ Coding Conventions
 ==================
  * [[Naming Conventions]]
  * [[Code Formatting Conventions]]
- * Other Conventions
- * Documentation Conventions
+ * [[Other Conventions]]
+ * [[Documentation Conventions]]
