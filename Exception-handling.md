@@ -10,8 +10,8 @@
  * modules can be thought of as service providers and consumers: B consumes the services provided by C, A consumes the services provided by B, and the user may be considered the top-level consumer
  * exceptions allow the provider of a service to notify the consumer of an exceptional condition, while deferring to the consumer the responsibility of deciding what action to take
  * note that exceptions, like events, flow (dashed line) in the direction opposite the flow of command (solid line)
- * an exception is not by definition an error - only the receiver of the exception can decide whether a particular exception should be considered an â€œerrorâ€
- * when a module is faced with an exception, in order to decide what action to take, it must consider the role that it plays as a service provider â€“ e.g. when an exception is thrown from C to B, B cannot really decide how to handle the exception without considering its role as a service provider to A. Depending on the contract defined between B and A, B may decide to pass the exception on to A, or B may decide that it can fully handle the exception and continue without A having any knowledge
+ * an exception is not by definition an error - only the receiver of the exception can decide whether a particular exception should be considered an "error"
+ * when a module is faced with an exception, in order to decide what action to take, it must consider the role that it plays as a service provider -- e.g. when an exception is thrown from C to B, B cannot really decide how to handle the exception without considering its role as a service provider to A. Depending on the contract defined between B and A, B may decide to pass the exception on to A, or B may decide that it can fully handle the exception and continue without A having any knowledge
 
 
 ## What makes exception programming tricky?
