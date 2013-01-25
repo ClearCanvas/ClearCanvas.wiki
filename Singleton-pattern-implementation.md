@@ -3,9 +3,6 @@
 <!-- Last-Modified: 2007/10/16 17:46:34 -->
 <!-- Author: jonathan -->
 
-## Singleton Implementation in C#
-
-
 A good MSDN [article](http://msdn2.microsoft.com/en-us/library/ms998558.aspx) regarding thread-safe implementation of the Singleton pattern.  Key points made in this article:
 
 1. Static initialization is preferred over explicit lazy initialization. Using static initialization, the CLR will ensure that the singleton is initialized only once, and only when actually required.
