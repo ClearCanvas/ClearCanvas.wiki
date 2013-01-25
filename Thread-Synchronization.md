@@ -2,7 +2,7 @@
 <!-- Version: 1 -->
 <!-- Last-Modified: 2007/09/27 11:08:32 -->
 <!-- Author: jonathan -->
-## Thread Synchronization - Mutex vs. Read-Write locks
+## Mutex vs. Read-Write locks
 
 The "simple" analysis of the problem of thread synchronization is often stated as follows (let's call it Axiom 1): 
 
