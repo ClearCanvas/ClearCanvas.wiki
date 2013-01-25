@@ -8,8 +8,8 @@
 
 I found the solution on this blog: http://www.kevinyank.com/blog/archives/installing-iis-after-service-pack-2 [[br]]
 
-But the shortcut is to do this at the command prompt:[[br]]
+But the shortcut is to do this at the command prompt:
 
-`esentutl /p %windir%\security\database\secedit.sdb` [[br]]
+`esentutl /p %windir%\security\database\secedit.sdb` 
 
 Which seems to repair a corrupt security database, which seems to occur when you upgrade to SP2. Dumb Microsoft.
