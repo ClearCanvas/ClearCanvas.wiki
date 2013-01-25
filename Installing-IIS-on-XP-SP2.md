@@ -4,7 +4,7 @@
 <!-- Author: clinton -->
 # Installing IIS on XP SP 2
 
-... if you upgraded to SP2.[[br]]
+... if you upgraded to SP2.
 
 I found the solution on this blog: http://www.kevinyank.com/blog/archives/installing-iis-after-service-pack-2 [[br]]
 
