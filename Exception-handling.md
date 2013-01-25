@@ -2,8 +2,6 @@
 <!-- Version: 3 -->
 <!-- Last-Modified: 2007/10/06 23:33:10 -->
 <!-- Author: norman -->
-## Exception Handling
-
 ## Origins of the concept of an Exception
 
  * exceptions go hand-in-hand with modular programming
