@@ -6,7 +6,7 @@
 
 ... if you upgraded to SP2.
 
-I found the solution on this blog: http://www.kevinyank.com/blog/archives/installing-iis-after-service-pack-2 [[br]]
+I found the solution on this blog: http://www.kevinyank.com/blog/archives/installing-iis-after-service-pack-2 
 
 But the shortcut is to do this at the command prompt:
 
