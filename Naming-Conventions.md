@@ -14,27 +14,27 @@ This table adapted from Lance Hunt's *C# Coding Standards for .NET*.
 <th>Identifier</th><th>Public</th><th>Protected</th><th>Internal</th><th>Private</th><th>Notes</th>
 </tr>
 <tr>
-<td>Project File</td><td>P</td><td>x</td><td>x</td><td>x</td><td>Match Assembly and Namespace</td>
+<td>Project File</td><td>P</td><td>n/a</td><td>n/a</td><td>n/a</td><td>Match Assembly and Namespace</td>
 </tr>
 <tr>
-<td> Source File </td> <td>P</td><td> x </td><td>x </td><td>x </td><td> Match contained class </td>
+<td> Source File </td> <td>P</td><td> n/a </td><td>n/a</td><td>n/a </td><td> Match contained class </td>
 </tr>
-<tr><td> Other Files </td><td> P </td><td> x </td><td> x </td><td> x </td><td> Apply where possible </td></tr>
+<tr><td> Other Files </td><td> P </td><td> n/a </td><td> n/a</td><td> n/a </td><td> Apply where possible </td></tr>
 
-<tr><td> Namespace                       </td><td> P  </td><td> x  </td><td> x </td><td x  </td><td>                                 </td>
-<tr><td> Class or Struct                 </td><td> P  </td><td> P  </td><td> P </td><td P  </td><td>                                 </td>
-<tr><td> Interface                       </td><td> P  </td><td> P  </td><td> P </td><td P  </td><td>  Prefix with a capital '''I'''  </td>
-<tr><td> Generic Class                   </td><td> P  </td><td> P  </td><td> P </td><td P  </td><td>  Use '''T''' prefix for type ide</td>
-<tr><td> Method                          </td><td> P  </td><td> P  </td><td> P </td><td P  </td><td>  Use Verb or Verb-Object pair   </td>
-<tr><td> Property                        </td><td> P  </td><td> P  </td><td> P </td><td P  </td><td>  Do not use '''Get''' or '''Set'</td>
-<tr><td> Field                           </td><td> x  </td><td> x  </td><td> x </td><td _c </td><td>  Only use private fields        </td>
-<tr><td> Constant                        </td><td> P  </td><td> P  </td><td> P </td><td _c </td><td>                                 </td>
-<tr><td> Static Field                    </td><td> x  </td><td> x  </td><td> x </td><td _c </td><td>  Only use private fields        </td>
-<tr><td> Enum                            </td><td> P  </td><td> P  </td><td> P </td><td P  </td><td>  Options are also Pascal Case   </td>
-<tr><td> Delegate                        </td><td> P  </td><td> P  </td><td> P </td><td P  </td><td>                                 </td>
-<tr><td> Event                           </td><td> P  </td><td> P  </td><td> P </td><td P  </td><td>                                 </td>
-<tr><td> Inline Variable                 </td><td> x  </td><td> x  </td><td> x </td><td c  </td><td>                                 </td>
-<tr><td> Parameter                       </td><td> x  </td><td> x  </td><td> x </td><td c  </td><td>                                 </td>
+<tr><td> Namespace                       </td><td> P  </td><td> n/a  </td><td> n/a </td><td> n/a  </td><td>                           </td>
+<tr><td> Class or Struct                 </td><td> P  </td><td> P  </td><td> P </td><td> P  </td><td>  Do not prefix with '''C'''     </td>
+<tr><td> Interface                       </td><td> P  </td><td> P  </td><td> P </td><td> P  </td><td>  Prefix with a capital '''I'''  </td>
+<tr><td> Generic Class                   </td><td> P  </td><td> P  </td><td> P </td><td> P  </td><td>  Use '''T''' prefix for type    </td>
+<tr><td> Method                          </td><td> P  </td><td> P  </td><td> P </td><td> P  </td><td>  Use Verb or Verb-Object pair   </td>
+<tr><td> Property                        </td><td> P  </td><td> P  </td><td> P </td><td> P  </td><td>  Do not use '''Get''' or '''Set'</td>
+<tr><td> Field                           </td><td> P  </td><td> x  </td><td> x </td><td> _c </td><td>  Classes should only use private fields. Structs can have public fields.</td>
+<tr><td> Constant                        </td><td> P  </td><td> P  </td><td> P </td><td> _c </td><td>                                 </td>
+<tr><td> Static Field                    </td><td> n/a  </td><td> n/a  </td><td> n/a </td><td> _c </td><td>  Only use private fields  </td>
+<tr><td> Enum                            </td><td> P  </td><td> P  </td><td> P </td><td> P  </td><td>  Values are also Pascal Case   </td>
+<tr><td> Delegate                        </td><td> P  </td><td> P  </td><td> P </td><td> P  </td><td>                                 </td>
+<tr><td> Event                           </td><td> P  </td><td> P  </td><td> P </td><td> P  </td><td>                                 </td>
+<tr><td> Local Variable                 </td><td> n/a  </td><td> n/a  </td><td> n/a </td><td> c  </td><td>                                 </td>
+<tr><td> Parameter                       </td><td> n/a  </td><td> n/a  </td><td> n/a </td><td> c  </td><td>                                 </td>
 </table>
 
  1. Abbreviations should not be used.
