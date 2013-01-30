@@ -1,10 +1,8 @@
 1. Braces for code-blocks should always be on a line by themselves
 ````
-    for (int i=0; i<100; ++i) 
+    for(var i = 0; i < 100; i++) 
     {
         // do something 
-        // do more of something 
-        // do yet more
     }
 ````
 
@@ -12,25 +10,25 @@
 ````
    public int SomeProperty
    {
-       get { return _propertyValue; }
-       set { _propertyValue = value; }
+       get { return _someProperty; }
+       set { _someProperty = value; }
    }
 ````
 
-3. Tabs should use the tab character rather than spaces. This allows team
-members who have different preferences for the amount of white  space to be
-displayed onscreen to be configurable in the editor, that is, you don't want to
-force someone to only ever see 4 space indents.
+3. Tabs should use the tab character rather than spaces. This allows coders
+with different preferences for the amount of white space to be
+displayed onscreen to be configurable in the editor.
 
 4. Case statements should be indented from the switch statement that encloses it.
 ````
     switch (level)
     {
         case QRLevel.Patient:
-            throw new System.ArgumentOutOfRangeException("level", MySR.ExceptionDicomPatientLevelQueryInvalid);
+            throw new System.ArgumentOutOfRangeException("level", SR.ExceptionDicomPatientLevelQueryInvalid);
                
         case QRLevel.Study:
             // set the Query Retrieve Level
+            break;
                  
         default:
             // default behaviour
@@ -42,11 +40,11 @@ force someone to only ever see 4 space indents.
     /// <summary>
     /// Initializes a dataset with the required tags to ensure the C-FIND will work.
     /// </summary>
-    /// <param name="cFindDataset">Dataset to be filled with certain required tags</param>
+    /// <param name="dataset">Dataset to be filled with certain required tags</param>
     /// <param name="level">Query/Retrieve level</param>
 ````
 
-6. For internal documentation, use the double forward-slash whenever possible (to be prefered over the /* */ style).
+6. For internal documentation, use the double forward-slash whenever possible (rather than the /* */ style).
 
 7. There should be one space after a comma in a list of arguments passed to a method.
 ````
@@ -55,12 +53,14 @@ force someone to only ever see 4 space indents.
 
 8. There should be a space surrounding operators.
 ````
-    if (x == y)...
+    if(x == y)...
 ````
 
 9. Do not use spaces inside brackets.
 ````
-    selectedCar = TemplateCars[selectionIndex];
+    selectedCar = TemplateCars[selectionIndex];  // correct
+    DriveCar(selectedCar);                       // correct
+    DriveCar( selectedCar );                     // incorrect
 ````
 10. Put ```` using ```` references to namespaces outside of the namespace, as per Visual Studio's wizard-generated template code.
 ````
@@ -73,33 +73,4 @@ force someone to only ever see 4 space indents.
     }
 ````
 
-11. A suggested class structure is below. Use of appropriate #region sections will be left to the discretion of the developer.  For small classes, #region sections may clutter the file unnecessarily, but for large classes, it can be very helpful.  Note that the real goal here is readability. (Thanks to Dan Blanchard for contributing this list)
-
- * Public Types/Constants/Enums...
- * Internal Types/Constants/Enums...
- * Protected Types/Constants/Enums...
- * Private Types/Constants/Enums...
- * Public Events/Delegates...
- * Private Static Variables...
- * Internal Variables...
- * Protected Variables...
- * Private Variables...
- * Constructors...
- * Destructors / IDispose Implementation...
- * Public Static Properties...
- * Internal Static Properties...
- * Private Static Properties...
- * Public Properties...
- * Internal Properties...
- * Protected Properties...
- * Private Properties...
- * Public Static Methods...
- * Internal Static Methods...
- * Private Static Methods...
- * Public Methods...
- * Internal Methods...
- * Protected Methods...
- * Private Methods...
- * Private Event Handlers...
- * Public Abstracts/Virtual Methods...
- * Protected Overridden Methods...
+11. For large classes, use #region declarations to group related code to improve readability. The actual breakdown of #region sections is left to the discretion of the developer.
