@@ -38,13 +38,13 @@ This table adapted from Lance Hunt's *C# Coding Standards for .NET*.
 </table>
 
  1. Abbreviations should not be used.
-   i. Examples of abbreviations: "comp" for "compute" or "computer", "num" for "number" or "win" for "window".
+   * Examples of abbreviations: "comp" for "compute" or "computer", "num" for "number" or "win" for "window".
  1. Acronyms should only be used if their meaning is generally understood. A good guide to whether they are generally understood, is to run "define:acronym" in Google, and see if the correct meaning is among the first citations to come up. When in doubt, consult the rest of the team and get consensus.
-   i. Examples of acceptable abbreviations: "radar", "Dicom", "Adt", "Ris".
+   * Examples of acceptable abbreviations: "radar", "Dicom", "Adt", "Ris".
  1. Two-letter acronyms should have both letters use the same case.
-   i. Example: "System.IO", "Dashboard.UI", "ioStream", "uiButton".
-   i. Exception: ID, as in identity, is a word, not an abbreviation, and thus should not follow this rule; it should always be represented as either, "id" or, "Id".
+   * Example: "System.IO", "Dashboard.UI", "ioStream", "uiButton".
+   * Exception: ID, as in identity, is a word, not an abbreviation, and thus should not follow this rule; it should always be represented as either, "id" or, "Id".
  1. Acronyms of 3 letters or more in length should use Pascal or camel case as appropriate.
-   i. Examples: "Dicom", "Adt", "ris", "Xml"
+   * Examples: "Dicom", "Adt", "ris", "Xml"
  1. Methods or properties that return a Boolean value should be named so that they make a positive assertion.
-   i. Examples: "!IsReady", "!ContainsChildren", "!BatchJobCompleted"
+   * Examples: "IsReady", "ContainsChildren", "BatchJobCompleted"
