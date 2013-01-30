@@ -1,31 +1,17 @@
- 1. All interop classes must be private, and all methods must be internal. In addition a private constructor should be provided to prevent instantiation.
- 1. When accessing a property within its own class, use the "this" prefix.
+1. When accessing a property within its own class, you may wish to use the "this" prefix for added clarity, e.g.:
 ```
     class MyClass
     {
       ...
       ...
-        public int MyMethod
+        public int MyMethod()
         {
             return this.MyField * 2;
         }
     }
 ```
- 1. Events should be wrapped with event accessors
-```
-    class MyClass
-    {
-        private event EventHandler _myEvent;
 
-        public event EventHandler MyEvent
-        {
-            add { _myEvent += value; }
-            remove { _myEvent -= value; }
-        }
-    }
-```
- 1. Methods prefaced with "On", such as "!OnImageDisplayedEvent" should only be used for event handlers, and not virtual functions.
- 1. All counting properties should have a Count suffix, rather than using "Num", or "!NumberOf", etc. For example, use '''!ExamCount''' rather than '''!NumberOfExams'''.
+ 1. Counting properties should have a Count suffix, rather than using "Num", or "!NumberOf", etc. For example, use '''!ExamCount''' rather than '''!NumberOfExams'''.
 
 Important Things to Consider
 ----------------------------
