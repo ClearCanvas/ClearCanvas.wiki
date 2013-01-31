@@ -73,4 +73,17 @@ displayed onscreen to be configurable in the editor.
     }
 ````
 
+1. When accessing a property within its own class, you may wish to use the "this" prefix for added clarity, e.g.:
+````
+    class MyClass
+    {
+      ...
+      ...
+        public int MyMethod()
+        {
+            return this.MyField * 2;
+        }
+    }
+````
+
 11. For large classes, use #region declarations to group related code to improve readability. The actual breakdown of #region sections is left to the discretion of the developer.
