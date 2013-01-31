@@ -21,4 +21,3 @@ Knowledge Base & Best Practices
  * [[Exception Handling]]
  * [[Iterators and the yield Statement]] - describes how to reduce memory usage and improve efficiency using iterators
  * [[Singleton Pattern Implementation]] - describes how to properly implement a singleton in C#
- * [[Installing IIS on XP SP2]] - can be problematic with an unable to copy staxmem.dll error, if you upgraded to SP2. Here's the solution.
