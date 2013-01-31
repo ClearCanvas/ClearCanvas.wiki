@@ -93,27 +93,18 @@ Since exceptions cannot be directly thrown to users, they must be translated int
 
 ## ExceptionHandler class
 
- * ClearCanvas.Desktop defines a utility class called ExceptionHandler
- * in spite of the name, it is not an all-purpose exception handler, rather it has the specific purpose of handling exceptions at the UI boundary, converting them to UI events
- * purpose is to ensure that all exceptions of a given type are reported in the same way across the desktop application
- * supports a simple policy model, where policy is selected based on the type of exception (a more sophisticated implementation would probably allow for named policies, so that different policies for the same type of exception could be created for use in different scenarios)
- * there may be some cases where the policy for a given type is not applicable - intent is to cover 90% of cases - special cases can always be handled by writing explicit handling code thereby overriding the policy
+ClearCanvas.Desktop defines a utility class called ExceptionHandler, which is intended to aid in handling exceptions at the UI boundary. The purpose of the ExceptionHandler class is to ensure that all exceptions of a given type are reported in a consistent manner across the desktop application. It supports a simple policy model, where the handling policy is selected based on the type of exception.
 
 Examples:
 
-
-
     try
     {
-        FacilitySummaryComponent component
-            = new FacilitySummaryComponent();
+        var component = new FacilitySummaryComponent();
     
         _workspace = ApplicationComponent.LaunchAsWorkspace(
             this.Context.DesktopWindow,
             component,
-            SR.TitleFacilities,
-            delegate(IApplicationComponent c) { _workspace = null; });
-    
+            SR.TitleFacilities);
     }
     catch (Exception e)
     {
@@ -125,8 +116,6 @@ Examples:
 The above code shows the ExceptionHandler being used to report to the user an exception that prevented the application component from launching.  Although catching the base Exception class runs counter to general best-practices, it is acceptable in this case because the policy model of the ExceptionHandler ensures that exception-specific behaviour is executed, and because we are executing at the UI boundary where we have already decided that there is nothing that can be done about the exception other than to alert the user.
 
 The following shows an example of a class that implements an exception policy:
-
-
 
     [ExtensionOf(typeof(ExceptionPolicyExtensionPoint))]
     [ExceptionPolicyFor(typeof(RequestValidationException))]
@@ -143,4 +132,6 @@ The following shows an example of a class that implements an exception policy:
     }
     
 
-The policy is for exceptions of type RequestValidationException.  The policy is given access to an exception handling context which provides the policy Handle method with a set of possible actions to take.  This particular policy logs the exception at Debug level, and displays the exception's Message to the user.  The use of the policy model to report this type of exception throughout the application ensures that the same actions are taken regardless of where the exception occurs.
+The policy is for exceptions of type RequestValidationException.  The policy is given access to an exception handling context which provides the Handle method with a set of possible actions to take.  This particular policy logs the exception at Debug level, and displays the exception's Message to the user.  The use of the policy model to report this type of exception throughout the application ensures that the same actions are taken regardless of where the exception occurs.
+
+Note that it is always possible to override the policy for a given type of exception in a specific instance simply by writing explicit handling code for that type of exception.
