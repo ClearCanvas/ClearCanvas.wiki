@@ -4,25 +4,24 @@
 <!-- Author: norman -->
 ## Origins of the concept of an Exception
 
- * exceptions go hand-in-hand with modular programming
- * promote encapsulation and reusability of modules by decoupling the acknowledgement of an exceptional condition from the action taken in response to that condition
- * exceptions are typically used to communicate across module/layer/API boundaries (little use for intra-module exceptions)
- * modules can be thought of as service providers and consumers: B consumes the services provided by C, A consumes the services provided by B, and the user may be considered the top-level consumer
- * exceptions allow the provider of a service to notify the consumer of an exceptional condition, while deferring to the consumer the responsibility of deciding what action to take
- * note that exceptions, like events, flow (dashed line) in the direction opposite the flow of command (solid line)
- * an exception is not by definition an error - only the receiver of the exception can decide whether a particular exception should be considered an "error"
- * when a module is faced with an exception, in order to decide what action to take, it must consider the role that it plays as a service provider -- e.g. when an exception is thrown from C to B, B cannot really decide how to handle the exception without considering its role as a service provider to A. Depending on the contract defined between B and A, B may decide to pass the exception on to A, or B may decide that it can fully handle the exception and continue without A having any knowledge
+Exceptions go hand-in-hand with modular programming. They promote encapsulation and re-usability of modules by decoupling the acknowledgement of an exceptional condition from the action taken in response to that condition.
 
+Exceptions are typically used to communicate information about an exceptional condition across module/layer/API boundaries (there is little use for intra-module exceptions).
+
+   User ----------->  module A  -----------------> module B  ---------------> module C
+
+
+If we think of modules as service providers and consumers (e.g. B consumes the services provided by C, A consumes the services provided by B, and the user consumes the services provided by A), then we can say that exceptions allow the provider of a service to notify the consumer of an exceptional condition, while deferring to the consumer the responsibility of deciding what action to take. Note that exceptions flow in the direction opposite the flow of command.
+
+It is important to understand that **an exception is not an error** - only the receiver of the exception can decide whether a particular exception constitutes an error within a given context.  When a module is faced with an exception, in order to decide what action to take, it must consider the role that it plays as a service provider. For example, when an exception is thrown from C to B, B cannot decide how to handle the exception without considering its role as a service provider to A. Depending on the contract defined between B and A, B may decide to pass the exception on to A, or B may decide that it can fully handle the exception and continue without A having any knowledge of the exception occurring.
 
 ## What makes exception programming tricky?
 
- * weak contracts: unlike parameters and return values, exceptions are not part of the method signature â€“ this makes it necessary to rely heavily on documentation and/or trial and error for knowledge of which exceptions may occur
- * ambiguity regarding the meaning of the exception in a given context: does the exception represent a truly exceptional condition (henceforth referred to as a legitimate exception), or is it merely the result of a programming defect?
- * Some exception types fall distinctly into one category or another: for example, a NullReferenceException always represents a programming defect, whereas a TimeoutException is essentially always legitimate
- * Other scenarios are not so black and white, and interpretation of the exception depends upon being able to make reasonable assumptions as to the preconditions for execution of a given piece of code
- * e.g. FileNotFoundException -- need to think about preconditions: is the file expected to always exist?  If so, then a FileNotFoundException represents a program defect, but if there is a possibility the file may not exist, then a FileNotFoundException is a legitimate exception
- * another way to ask this question: if the exception were preventable, whose responsibility would it be to prevent it? Is it under the control of the program, or is it influenced by factors beyond the control of the program?
- * One might think that it is always better to err on the side of caution (e.g. "defensive" programming), to assume less about the preconditions and therefore add more exception handling, but this is sometimes counterproductive, as shown in the following examples
+ * **Weak contracts**: unlike parameters and return values, exceptions are not part of the method signature and this makes it necessary to rely heavily on documentation and/or trial and error for knowledge of which exceptions may occur.
+ * Ambiguity regarding the **meaning of an exception** in a given context: does the exception represent a truly exceptional condition (henceforth referred to as a legitimate exception), or is it the result of a programming mistake? Some exception types fall distinctly into one category or another: for example, a NullReferenceException always represents a programming mistake, whereas a TimeoutException is essentially always a legitimate exception. Others (e.g. FileNotFoundException) are not so black and white.
+ * Knowing **when to take responsibility** for an exception: One might think that it is always better to err on the side of caution (e.g. "defensive" programming) and add more exception handling, but this is sometimes counterproductive.
+
+These ideas are explored further in the following examples.
 
 
 Example 1:
@@ -42,7 +41,7 @@ Example 1:
     }
     
 
-Although there are situations in which this code is sensible, often it is a misguided attempt at defensive programming: the author figures it is safer to return false then to let an exception go unhandled.  But this defeats the purpose of the exception, which was intended to indicate a state outside of the valid range of return values (true or false in this case).  If J throws a legitimate exception, then most likely, we want H to propagate that exception upward to communicate to the caller that something unexpected has occurred. Conversely, if J throws an exception due to a program defect, this implementation of H simply masks the defect.
+Although there are certainly situations in which this code is sensible, it is sometimes a misguided attempt at defensive programming: the author figures it is safer to return false then to let an exception go unhandled, which will likely result in a crash.  But this defeats the purpose of the exception, which was to indicate a state *outside* of the valid range of return values (true or false in this case).  If J throws a legitimate exception, then most likely, we want H to propagate that exception upward to communicate to the caller that something unexpected has occurred. Conversely, if J throws an exception due to a programming mistake, this implementation of H simply masks the defect. It would have been better in this case to let unexpected exceptions go unhandled. 
 
 Example 2:
 
@@ -60,9 +59,9 @@ Example 2:
     }
     
 
-This is another example of potential defect masking. The exceptional circumstance is not communicated in any way to the consumer of this service.  Whether or not this is acceptable depends on the expectations of the consumer of this service (e.g. the contract between this service and its consumers), but in most scenarios this would not be acceptable.  In order to improve this code, the first thing to realize is that catching class Exception is generally a bad idea, because there is no way to distinguish between legitimate exceptions and software-defect exceptions.  Only legitimate exceptions need to be explicitly handled by the code - software-defect exceptions should generally not be handled, because we want the application to crash (hopefully during testing!) and alert developers to the defect.  So the question that must be asked of this code is: what possibilities exist for generating a legitimate exception, and what sub-types of Exception those be?  The code can then take explicit action to deal with the legitimately exceptional scenarios.
+This is another example of masking a potential problem. The exceptional circumstance is not communicated in any way to the consumer of this service.  Whether or not this is acceptable depends on the expectations of the consumer of this service (e.g. the contract between this service and its consumers), but in most scenarios this would not be acceptable.
 
-The following examples, while not strictly â€œexceptionâ€ handling, illustrate that other types of condition-checking are subject to the same types of ambiguities:
+The following examples illustrate that other types of condition-checking are subject to the same types of ambiguities:
 
 Example 3:
 
@@ -78,69 +77,18 @@ Example 3:
     }
     
 
-Again, the question that must be asked is: what does it mean if G returns null?  If G is known to possibly return null, and the meaning of null is well-defined with respect to G, then this code is sensible.  However, it is often the case that the author doesn't actually know whether G may return null, and has no idea what a null return value would even mean (the weak contract problem), but nonetheless believes that he is practicing defensive programming by checking for null, preventing the application from crashing at all costs.  But this is actually counter-productive and detracts from code quality.  Why?
+Again, the question that must be asked is: what does it mean if G returns null?  If G is known to possibly return null, and the meaning of null is well-defined with respect to G, then this code is sensible.  However, it is sometimes the case that the author doesn't actually know whether G may return null, and has no idea what a null return value would even mean (the weak contract problem), but nonetheless believes that s/he is practicing defensive programming by checking for null, preventing the application from crashing at all costs.  But this is actually counter-productive, because it simply is not possible to write code that _correctly_ deals with a null return value without knowing what the null value means, and hence the "defended" code is no more _correct _than the "un-defended" code would have been. While the defensive null check has prevented the application from crashing immediately, the inability to deal meaningfully with the null case means that most likely, the application is now in an inconsistent state (since F has not done whatever it was intended to do) and a crash would probably have been a more desirable outcome. It would have been preferable to skip the null check altogether and allow a NullReferenceException to crash the program at the point of failure.
 
-a) It clutters the code with unnecessary control flow,
-b) It suggests to readers of the code that G may return null when in fact it shouldn't (this is akin to starting a rumour -- pretty soon everyone is checking the return value of G)
-c) There is no â€œelseâ€ clause â€“ if G were to unexpectedly return null, F simply collapses to a no-op.
+But the "defended" version of the code is actually worse, for a couple of reasons:
+* It clutters the code with unnecessary control flow.
+* It suggests to readers of the code that G may return null when in fact it doesn't (this is akin to starting a rumour), and pretty soon anyone who writes code that calls G is checking the return value.
 
-The last point is the most important.  Re-writing the code as follows makes this clear:
-
-
-
-    void F() 
-    {
-        var x = G();
-        if(x != null)
-        {
-            // use x
-        }
-        else
-        {
-            // what now?
-        }
-    }
-    
-
-We can try to add the else clause, but how can the program possibly react in a meaningful way without knowing what it means for G to return null?  The point is that, while the defensive null check has prevented the application from crashing immediately, the inability to deal meaningfully with the null case means that most likely, the application is now in an inconsistent state (since F has not done whatever it was intended to do) and a crash would probably have been a more desirable outcome.  It would have been preferable to skip the null check altogether and allow a NullReferenceException to crash the program at the point of failure.  In summary, do not add null checks unless the meaning of null is known with respect to G.
-
-Aside: The .NET framework is supposed to be designed in such a way that methods will not return null unless they explicitly document that they do so (citation?).  I suggest we follow the same practice in our code.
-
-Example 4:
-
-
-
-    class MyToolExtensionPoint: ExtensionPoint<ITool>
-    {
-    }
-    
-    void F()
-    {
-        MyToolExtensionPoint xp =
-            new MyToolExtensionPoint();
-        object[] extensions = xp.CreateExtensions();
-        foreach (object obj in extensions)
-        {
-            ITool tool= obj as ITool;
-            if (tool!= null)
-            {
-                // do something with tool
-            }
-        }
-    }
-    
-
-C# introduced the "as" operator as means of performing a conditional cast.  While the operator does have legitimate uses, it seems to have gained widespread adoption in scenarios where a traditional cast would have been preferable.  Again, the relevant question is, referring to the example, is: what does it mean if obj is not an instance of ITool?  Is this a legitimate condition, or does it represent a programming defect?  If there were a legitimate possibility that obj was not an ITool, then this code might be sensible.  But pre-existing knowledge of the extension point framework tells us that obj by definition must be an instance of ITool, because it is an extension of the MyToolExtensionPoint.
-
-So what's the harm in using "as"?  Similar to Example 3 (note the absence of an "else" clause), this use of "as" serves only to mask a potential defect, whereas a traditional cast would result in a ClassCastException at the point of failure, alerting developers to the problem.
-
-
+In summary, do not check for null unless the meaning of null is known with respect to G. If you are unsure whether or not G might return null, find out, and find out what "null" means for G.
 
 ## Communicating Exceptions to the User
 
- * since exceptions cannot be directly thrown to users, they must be translated into a UI event (eg message box)
- * in a layered application, note that it is important to do this at the highest possible level -- this is true even when all layers run in the same process
- * in the ClearCanvas Desktop framework, the ApplicationComponent/Tool layer is the preferred place to convert exceptions to UI events
+Since exceptions cannot be directly thrown to users, they must be translated into a log message or a user-interface event (e.g. message box). However, it is crucial that this be done at the highest possible level - module A in the above diagram. It would not make sense for module B to show a message box in response to some error condition, as this deprives module A of the possibility of successfully handling and recovering from the error condition.
+
 
 
 ## ExceptionHandler class
