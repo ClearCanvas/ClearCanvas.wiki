@@ -17,6 +17,6 @@ If you have questions, issues, problems and would like a forum to discuss matter
 Knowledge Base & Best Practices
 ==============================
  * [[Thread Synchronization]] - Locking and performance considerations
- * [[Exception Handling]]
+ * [[Exception Handling]] - How to think about exceptions and write better exception handling code
  * [[Iterators and the yield Statement]] - describes how to reduce memory usage and improve efficiency using iterators
  * [[Singleton Pattern Implementation]] - describes how to properly implement a singleton in C#
