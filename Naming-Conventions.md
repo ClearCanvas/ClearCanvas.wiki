@@ -48,3 +48,4 @@ This table adapted from Lance Hunt's *C# Coding Standards for .NET*.
    * Examples: "Dicom", "Adt", "ris", "Xml"
  1. Methods or properties that return a Boolean value should be named so that they make a positive assertion.
    * Examples: "IsReady", "ContainsChildren", "BatchJobCompleted"
+ 1. Counting properties should have a Count suffix, rather than using "Num", or "NumberOf", etc. For example, use "ExamCount" rather than "NumberOfExams".
