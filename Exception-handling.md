@@ -23,7 +23,6 @@ It is important to understand that **an exception is not an error** - only the r
 
 These ideas are explored further in the following examples.
 
-
 Example 1:
 
 
@@ -34,7 +33,7 @@ Example 1:
     	{
     		return J();
     	}
-    	catch(Exception e)
+    	catch(Exception)
     	{
     		return false;
     	}
@@ -45,45 +44,22 @@ Although there are certainly situations in which this code is sensible, it is so
 
 Example 2:
 
-
-
-    
-    IList<Foo> foos;
-    try
+    IList<FooInfo> GetFoos()
     {
-       foos = FooRepository.GetAllFoos();
+      IList<Foo> foos;
+      try
+      {
+         foos = FooRepository.GetAllFoos();
+      }
+      catch (Exception)
+      {
+         foos = new List<Foo>();
+      }
+      return foos.Select(f => new FooInfo(f)).ToList();
     }
-    catch (Exception)
-    {
-       foos = new List<Foo>();
-    }
-    
 
-This is another example of masking a potential problem. The exceptional circumstance is not communicated in any way to the consumer of this service.  Whether or not this is acceptable depends on the expectations of the consumer of this service (e.g. the contract between this service and its consumers), but in most scenarios this would not be acceptable.
+This example has the same structure as example 1, and exhibits the same problems. The exceptional circumstance is not communicated in any way to the consumer of this service.  Whether or not this is acceptable depends on the expectations of the consumer of this service (e.g. the contract between this service and its consumers), but in most scenarios it would make more sense to allow the caller to distinguish between "there are no foos" and "something went wrong in trying to get all foos".
 
-The following examples illustrate that other types of condition-checking are subject to the same types of ambiguities:
-
-Example 3:
-
-
-
-    void F() 
-    {
-        var x = G();
-        if(x != null)
-        {
-            // use x
-        }
-    }
-    
-
-Again, the question that must be asked is: what does it mean if G returns null?  If G is known to possibly return null, and the meaning of null is well-defined with respect to G, then this code is sensible.  However, it is sometimes the case that the author doesn't actually know whether G may return null, and has no idea what a null return value would even mean (the weak contract problem), but nonetheless believes that s/he is practicing defensive programming by checking for null, preventing the application from crashing at all costs.  But this is actually counter-productive, because it simply is not possible to write code that _correctly_ deals with a null return value without knowing what the null value means, and hence the "defended" code is no more _correct_ than the "un-defended" code would have been. While the defensive null check has prevented the application from crashing immediately, the inability to deal meaningfully with the null case means that most likely, the application is now in an inconsistent state (since F has not done whatever it was intended to do) and a crash would probably have been a more desirable outcome. It would have been preferable to skip the null check altogether and allow a NullReferenceException to crash the program at the point of failure.
-
-But the "defended" version of the code is actually worse, for a couple of reasons:
-* It clutters the code with unnecessary control flow.
-* It suggests to readers of the code that G may return null when in fact it doesn't (this is akin to starting a rumour), and pretty soon anyone who writes code that calls G is checking the return value.
-
-In summary, do not check for null unless the meaning of null is known with respect to G. If you are unsure whether or not G might return null, find out, and find out what "null" means for G.
 
 ## Communicating Exceptions to the User
 
