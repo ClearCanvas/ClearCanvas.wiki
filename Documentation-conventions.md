@@ -127,13 +127,7 @@
 
 ## Other guidelines
  
- * At minimum, all assemblies who's API might be consumed by a plugin developer need to be documented.  Right now, this includes:
-   * ClearCanvas.Common.dll
-   * ClearCanvas.Desktop.dll
-   * ClearCanvas.Dicom.dll
-   * ClearCanvas.ImageViewer.dll
- * At minimum, anything public and protected should be documented.
- * If a construct is public, but intended for consumption by the Framework only, (i.e., not intended for use by a plugin developer), then in the remarks section, indicate, "For internal Framework use only."
+ * At minimum, all APIs that might be consumed by a plugin developer need to be documented, including both public and protected members.
+ * If a constructor is public, but intended for consumption by the Framework only, (i.e., not intended for use by a plugin developer), then in the remarks section, indicate, "For internal Framework use only."
  * Whenever referring to a type, method, etc., always include a link by using the <see cref=""> tag.
- * Terminate all sentences with a period, no matter how short the sentence.
- * *null*, *true*, *false* should always be bolded	
+ * Terminate all sentences with a period, no matter how short the sentence.	
