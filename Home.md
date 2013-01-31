@@ -8,7 +8,6 @@ Coding Conventions
 ==================
  * [[Naming Conventions]]
  * [[Code Formatting Conventions]]
- * [[Other Conventions]]
  * [[Documentation Conventions]]
 
 Discussion
