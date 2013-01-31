@@ -3,14 +3,13 @@
 <!-- Last-Modified: 2007/10/16 17:46:34 -->
 <!-- Author: jonathan -->
 
-A good MSDN [article](http://msdn2.microsoft.com/en-us/library/ms998558.aspx) regarding thread-safe implementation of the Singleton pattern.  Key points made in this article:
+Here is a good MSDN [article](http://msdn2.microsoft.com/en-us/library/ms998558.aspx) regarding thread-safe implementation of the Singleton pattern.  Key points made in this article:
 
 1. Static initialization is preferred over explicit lazy initialization. Using static initialization, the CLR will ensure that the singleton is initialized only once, and only when actually required.
 
 2. If you choose to implement explicitly lazy initialization, you must use the double-checked locking pattern, and use the volatile keyword.
 
-*Additional Comments (from Stewart):*
 
- * The Singleton design pattern is often overused (I am very guilty here, but it's true nonetheless).  Singleton classes can lock you in to a certain type of behaviour and cause unnecessary coupling between classes (see http://www-128.ibm.com/developerworks/webservices/library/co-single.html).
+In addition to worrying about the thread-safety of the Singleton's instantiation, it is equally important to consider the thread-safety of the Singleton class itself. Use of a singleton in a multi-threaded application implies that the singleton object must be designed to be safe for concurrent use by multiple threads.
 
- * it is good practice to make the Singleton instance's instantiation thread-safe, however what's even more critical is whether or not the Singleton class itself is thread-safe.  Most classes are not designed for multi-threaded use (at least not intentionally) because developers don't typically think about it at design time, so any attempt to use them in a multi-threaded environment would likely fail miserably.  When designing a Singleton class, a great deal of thought should go into whether or not this class will be used from multiple threads.  In fact, I would argue that any Singleton class should be thread-safe (another reason not to use the pattern unless you're willing to spend the extra time developing/testing it to make sure it works in a multi-threaded application).
+It is also worth mentioning that the singleton design pattern is often overused.  Singleton classes can lock you in to a certain type of behaviour and cause unnecessary coupling between classes (see http://www-128.ibm.com/developerworks/webservices/library/co-single.html).
