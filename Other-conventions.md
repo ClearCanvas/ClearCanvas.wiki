@@ -1,18 +1,3 @@
-1. When accessing a property within its own class, you may wish to use the "this" prefix for added clarity, e.g.:
-```
-    class MyClass
-    {
-      ...
-      ...
-        public int MyMethod()
-        {
-            return this.MyField * 2;
-        }
-    }
-```
-
- 1. Counting properties should have a Count suffix, rather than using "Num", or "!NumberOf", etc. For example, use '''!ExamCount''' rather than '''!NumberOfExams'''.
-
 Important Things to Consider
 ----------------------------
 
