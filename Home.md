@@ -20,3 +20,7 @@ Knowledge Base & Best Practices
  * [[Exception Handling]] - How to think about exceptions and write better exception handling code
  * [[Iterators and the yield statement]] - Using "yield" to reduce memory usage and improve efficiency
  * [[Singleton Pattern Implementation]] - How to properly implement a singleton in C#
+
+Tips on building the applications
+==================================
+ * [[Building the RIS from source]] - How to build the RIS application and set up a development environment.
