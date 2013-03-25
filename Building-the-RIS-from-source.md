@@ -1,11 +1,8 @@
-This post explains how to build the RIS from source and how to set up a local development server.
+This post explains how to build the RIS from source and how to set up a local development server, assuming you have already cloned the repository to your local drive.
 
 ## Building the RIS:
 
 - Install the Ruby runtime.  Some of the source code is generated at build-time using a Ruby-based code generator.  Ruby for windows is currently found here: http://rubyinstaller.rubyforge.org/wiki/wiki.pl
-
-- Check-out the entire ClearCanvas 2.0 Tag from the repository.  The URL is:
-
 
 - cd to /Ris
 
@@ -18,7 +15,7 @@ This will build both the server and the client.
 
 ## Setting up the server:
 
-- A database server is required.  Only SQL Server 2000-2008 have been tested.  Other DB servers may or may not work.
+- A database server is required.  Only SQL Server 2005-2008 have been tested.  Other DB servers may or may not work.
 
 - Create a new database in SQL Server using Enterprise Manager or an equivalent tool.
 
