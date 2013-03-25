@@ -2,7 +2,7 @@ This post explains how to build the RIS from source and how to set up a local de
 
 ## Building the RIS:
 
-- Install the Ruby runtime.  Some of the source code is generated at build-time using a Ruby-based code generator.  Ruby for windows is currently found here: http://rubyinstaller.rubyforge.org/wiki/wiki.pl
+- Install the Ruby runtime.  Some of the source code is generated at build-time using a Ruby-based code generator.  Ruby for windows is currently found here: http://rubyinstaller.org/
 
 - cd to /Ris
 
