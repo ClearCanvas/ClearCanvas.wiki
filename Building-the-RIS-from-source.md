@@ -41,6 +41,7 @@ This will generate a database creation script and save it in the file db.sql.  R
 This will generate a test certificate for the name "localhost" and install it on the machine such that is it accessible to the server and the client.  (Note: this will fail if you do not have makecert.exe and certmgr.exe installed)
 
 - At this point you are ready to run the RIS application server.  In production this would typically run as a service, but for development it is generally easier to run it via the console.  From the bin/Debug directory again, run
+    
     ClearCanvas.Ris.Server.Executable Server.Application
 
 By default the server listens on localhost:8000.
