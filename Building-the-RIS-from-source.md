@@ -28,7 +28,7 @@ This will generate a database creation script and save it in the file db.sql.  R
 
 - From the same directory run the following 2 commands in succession:
 
-    ClearCanvas.Ris.Server.Executable Authentication.Setup.SetupApplication
+    `ClearCanvas.Ris.Server.Executable Authentication.Setup.SetupApplication`
 
     ClearCanvas.Ris.Server.Executable Common.Setup.SetupApplication
 
