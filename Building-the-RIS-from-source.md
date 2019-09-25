@@ -2,11 +2,13 @@ This post explains how to build the RIS from source and how to set up a local de
 
 ## Building the RIS:
 
-- Install the Ruby runtime.  Some of the source code is generated at build-time using a Ruby-based code generator.  Ruby for windows is currently found here: http://rubyinstaller.org/
+- Ensure you have Microsoft Visual Studio 2010 installed with the Microsoft Visual C# 2010 compiler.  Note that Visual Studio 2010 is no longer supported but it can be [downloaded via cnet](https://download.cnet.com/Microsoft-Visual-Studio-2010-Ultimate/3001-2383_4-75450998.html).  Newer versions of Visual Studio were briefly tested but were found to be missing some required components.
+
+- Install the Ruby runtime, [version 1.8.7](https://dl.bintray.com/oneclick/rubyinstaller/rubyinstaller-1.8.7-p302.exe).  Some of the source code is generated at build-time using a Ruby-based code generator.  Ruby for windows is currently found here: http://rubyinstaller.org/.  Recent versions of Ruby i.e. 2.6.4 have been tested and are unable to complete the build process.
 
 - cd to /Ris
 
-- Open a VS  2005 Command Prompt in the Ris folder and run:
+- Open a VS 2010 Command Prompt in the Ris folder and run:
 
 `msbuild ris.proj`
 
@@ -15,18 +17,28 @@ This will build both the server and the client.
 
 ## Setting up the server:
 
-- A database server is required.  Only SQL Server 2005-2008 have been tested.  Other DB servers may or may not work.
+- A database server is required.  Only SQL Server 2005-2008 have been tested.  Other DB servers may or may not work.  You can download a copy of [Microsoft SQL Server 2008 Express edition](https://www.microsoft.com/en-us/download/details.aspx?id=30438)
 
-- Create a new database in SQL Server using Enterprise Manager or an equivalent tool.
+- Create a new database in SQL Server using Enterprise Manager or an equivalent tool. However given that the 2008 version of SQL Server is the latest tested SQL database and that it is no longer in support, compatible tools can be difficult to find.  You can create a simple C# project to create the database without using a separate tool, see [this github gist](https://gist.github.com/doc-E-brown/0c4a7ca89905bd06f24a5c895829624a) for an example.
 
-- Modify the file /Healthcare/Hibernate/App.config file.  Set the "connection_string" and the "default_schema" properties appropriately.  Modifying any other properties is not recommended.  Rebuild the solution to ensure that these changes are copied to the main configuration file.
+- Modify the file /Healthcare/Hibernate/App.config file.  Set the "connection_string" and the "default_schema" properties appropriately.  Your connection string may look similar to the following:
+
+`<property name="connection.connection_string">Data Source=YOUR_COMPUTER_NAME\SQLEXPRESS;Initial Catalog=ris;Integrated Security = true</property>`
+
+where you need to add the details for `YOUR_COMPUTER_NAME`.
+
+If you have used the database name *ris* when creating the database you will not need to modify the "default_schema" value.  Modifying any other properties is not recommended.
+
+Rebuild the solution to ensure that these changes are copied to the main configuration file.  **Note any changes to the App.config file will require a rebuild for them to take affect.**
 
 - cd to /Ris/Server/Executable/bin/Debug and run the following command:
     `ClearCanvas.Ris.Server.Executable DdlWriterApplication /out:db.sql`
 
-This will generate a database creation script and save it in the file db.sql.  Run this script against your newly created database to create an empty RIS database.
+This will generate a database creation script and save it in the file db.sql.
 
-- From the same directory run the following 2 commands in succession:
+- You will now need to run the *db.sql* file through the sql server to populate the database with the correct schema.  Again this can be done using Enterprise Manager or [via a C# program](https://gist.github.com/doc-E-brown/6b4cf3cb952f32eb0e1cb5a138652b07).  At this stage the database is empty.
+
+- From the same directory (/Ris/Server/Executable/bin/Debug) run the following 2 commands in succession:
 
     `ClearCanvas.Ris.Server.Executable Authentication.Setup.SetupApplication`
 
@@ -34,7 +46,9 @@ This will generate a database creation script and save it in the file db.sql.  R
 
 ## Running the server:
 
-- The server and client will only communicate over a secure channel, which means that even during development an X509 certificate is required.  Run the command
+- Ensure you have the [Microsoft Windows SDK for Windows 7 and .NET Framework 4](https://www.microsoft.com/en-us/download/confirmation.aspx?id=8279) this package contains makecert.exe and certmgr.exe, without these programs the following step will fail.
+
+- The server and client will only communicate over a secure channel, which means that even during development an X509 certificate is required.  Run the command with Administrator privileges:
 
 `/Ris/Server/cert-setup.bat`
 
